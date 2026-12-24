@@ -39,6 +39,33 @@ for (const dialog of document.querySelectorAll("dialog")) {
   });
 }
 
+const copyEmail = document.querySelector(".copy-email");
+const address = copyEmail.querySelector("span");
+const feedback = document.querySelector(".copy-status");
+let copyTimer;
+copyEmail.addEventListener("click", async () => {
+  clearTimeout(copyTimer);
+  try {
+    await navigator.clipboard.writeText(address.textContent);
+    feedback.textContent = feedback.dataset.success;
+    copyTimer = setTimeout(() => (feedback.textContent = ""), 2200);
+  } catch {
+    window.getSelection().selectAllChildren(address);
+    feedback.textContent = feedback.dataset.error;
+  }
+});
+document.querySelector("#contact").addEventListener("close", () => {
+  clearTimeout(copyTimer);
+  feedback.textContent = "";
+});
+
+// На Pages используем короткие адреса, а локально открываем HTML-файлы напрямую.
+if (location.protocol !== "file:") {
+  const languageLink = document.querySelector(".language a");
+  languageLink.href = new URL(".", languageLink.href);
+}
+
+const contactLabel = document.querySelector('header a[href="#contact"]').getAttribute("aria-label");
 const pile = document.querySelector(".heap");
 const compact = matchMedia("(max-width: 620px)");
 const colors = ["rose", "milk", "red", "lilac", "plum"];
@@ -63,8 +90,7 @@ function makeKey(row, col, columns) {
   const dialog = document.getElementById(targets[symbol]);
   const key = document.createElement("button");
   key.className = "key " + colors[(col * 3 + row * 2 + Math.floor(col / 3)) % colors.length];
-  key.title =
-    symbol === "@" || symbol === "↵" ? "Связаться" : dialog.querySelector("h3").textContent;
+  key.title = dialog.id === "contact" ? contactLabel : dialog.querySelector("h3").textContent;
   key.setAttribute("aria-label", key.title);
   key.setAttribute("aria-haspopup", "dialog");
   // Не заставляем обходить десятки дублей перед основными ссылками.

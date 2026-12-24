@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="description"
+      content="Kesht, developer and vibe coder. I build websites, Android and Windows apps, Telegram bots and browser extensions."
+    />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/images/key-k.svg" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="alternate" hreflang="ru" href="../" />
+    <link rel="alternate" hreflang="en" href="./" />
+    <title>keshtoim — developer and vibe coder</title>
+    <link rel="stylesheet" href="../styles/site.css" />
+    <script src="../scripts/site.js" defer></script>
+    <noscript>
+      <style>
+        #theme,
+        .heap,
+        .row .circle,
+        dialog form {
+          display: none;
+        }
+        dialog:not([open]) {
+          display: block;
+          position: static;
+          margin: 2rem auto;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body id="top">
+    <header class="wrap">
+      <a href="#top" class="logo">keshtoim</a>
+      <nav>
+        <a href="#work">What I do</a>
+        <a href="#about">About me</a>
+        <a href="https://github.com/keshtoim" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+      <div class="tools">
+        <div class="language" role="group" aria-label="Site language">
+          <a lang="ru" hreflang="ru" href="../index.html" aria-label="Перейти на русский">RU</a>
+          <span lang="en" aria-current="page">EN</span>
+        </div>
+        <button class="circle" id="theme" aria-label="Dark mode" aria-pressed="false">
+          <svg
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path d="M21 14A9.2 9.2 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z" />
+          </svg>
+        </button>
+        <a href="#contact" aria-label="Get in touch" aria-haspopup="dialog" class="pill">
+          Get in touch
+          <span>↗</span>
+        </a>
+      </div>
+    </header>
+    <main>
+      <div class="scene">
+        <div class="intro">
+          <div class="hello">
+            Hi, I’m
+            <b aria-hidden="true">ᕙ( ᐛ )ᕗ</b>
+          </div>
+          <h1>
+            keshtoim<span>.</span>
+          </h1>
+          <p>
+            I code and vibe code.
+            <br />
+            I build websites, apps and Telegram bots.
+          </p>
+          <div class="actions">
+            <a href="#work" class="pill hot">
+              What I do
+              <span>↓</span>
+            </a>
+            <a href="#about" class="pill light">About me</a>
+          </div>
+        </div>
+        <div role="group" class="heap" aria-label="Shortcut keys"></div>
+      </div>
+      <section id="work" class="wrap">
+        <div class="title">
+          <h2>What I do</h2>
+          <a
+            class="text"
+            href="https://github.com/keshtoim?tab=repositories"
+            target="_blank"
+            rel="noopener"
+          >
+            Code on GitHub ↗
+          </a>
+        </div>
+        <!-- Ссылки и клавиши открывают одни и те же описания. -->
+        <div>
+          <a class="row" href="#web" aria-haspopup="dialog">
+            <i aria-hidden="true" class="rose">/</i>
+            <strong>Websites</strong>
+            <span>Landing pages and portfolios</span>
+            <span aria-hidden="true" class="circle">↗</span>
+          </a>
+          <a class="row" href="#apps" aria-haspopup="dialog">
+            <i aria-hidden="true" class="lilac">A</i>
+            <strong>Apps</strong>
+            <span>Android and Windows</span>
+            <span aria-hidden="true" class="circle">↗</span>
+          </a>
+          <a class="row" href="#bots" aria-haspopup="dialog">
+            <i aria-hidden="true" class="milk">T</i>
+            <strong>Telegram bots</strong>
+            <span>Inquiries and reminders</span>
+            <span aria-hidden="true" class="circle">↗</span>
+          </a>
+          <a class="row" href="#extensions" aria-haspopup="dialog">
+            <i aria-hidden="true" class="red">{ }</i>
+            <strong>Extensions</strong>
+            <span>Tools for your browser</span>
+            <span aria-hidden="true" class="circle">↗</span>
+          </a>
+        </div>
+      </section>
+      <section id="about" class="wrap">
+        <div>
+          <h2>
+            About me<span>.</span>
+          </h2>
+          <img
+            class="portrait"
+            width="720"
+            height="720"
+            alt="Pixel portrait of Kesht surrounded by keycaps"
+            src="../assets/images/portrait.webp"
+          />
+        </div>
+        <div>
+          <p>I’m Kesht. I like problems you can sum up in one sentence. “I need to put together a timetable for the entire school.”</p>
+          <p>I use AI to get a first version up and running quickly. Then I dig into the details. What happens offline? Where might someone make a mistake? Which buttons can we leave out?</p>
+          <a href="#contact" aria-haspopup="dialog" class="pill hot">Get in touch ↗</a>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span class="logo">keshtoim.info</span>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+    <dialog id="web" aria-labelledby="web-title">
+      <form method="dialog"><button class="circle" aria-label="Close">×</button></form>
+      <div class="badge rose" aria-hidden="true">/</div>
+      <h3 id="web-title">Websites</h3>
+      <p>I’ll map out the pages with you, show you a clickable prototype and build a site that’s easy to use on a phone.</p>
+      <a
+        class="pill hot"
+        target="_blank"
+        rel="noopener"
+        href="https://github.com/keshtoim?tab=repositories"
+      >
+        Code on GitHub ↗
+      </a>
+    </dialog>
+    <dialog id="apps" aria-labelledby="apps-title">
+      <form method="dialog"><button class="circle" aria-label="Close">×</button></form>
+      <div class="badge lilac" aria-hidden="true">A</div>
+      <h3 id="apps-title">Apps</h3>
+      <p>I’ll build an app around the task you have in mind. If you’ll use it on the go or somewhere with spotty reception, I’ll make sure it works offline.</p>
+      <a
+        class="pill hot"
+        target="_blank"
+        rel="noopener"
+        href="https://github.com/keshtoim?tab=repositories"
+      >
+        Code on GitHub ↗
+      </a>
+    </dialog>
+    <dialog id="bots" aria-labelledby="bots-title">
+      <form method="dialog"><button class="circle" aria-label="Close">×</button></form>
+      <div class="badge milk" aria-hidden="true">T</div>
+      <h3 id="bots-title">Telegram bots</h3>
+      <p>A bot can ask clients a few questions, send you their answers and remind them about appointments. I’ll show you a sample conversation first.</p>
+      <a
+        class="pill hot"
+        target="_blank"
+        rel="noopener"
+        href="https://github.com/keshtoim?tab=repositories"
+      >
+        Code on GitHub ↗
+      </a>
+    </dialog>
+    <dialog id="extensions" aria-labelledby="extensions-title">
+      <form method="dialog"><button class="circle" aria-label="Close">×</button></form>
+      <div class="badge red" aria-hidden="true">{ }</div>
+      <h3 id="extensions-title">Extensions</h3>
+      <p>I can add a feature to your browser, like a button that handles a repetitive task or a tool that blocks distracting sites.</p>
+      <a
+        class="pill hot"
+        target="_blank"
+        rel="noopener"
+        href="https://github.com/keshtoim?tab=repositories"
+      >
+        Code on GitHub ↗
+      </a>
+    </dialog>
+    <dialog id="contact" aria-labelledby="contact-title">
+      <form method="dialog"><button class="circle" aria-label="Close">×</button></form>
+      <div class="badge rose" aria-hidden="true">@</div>
+      <h3 id="contact-title">Get in touch</h3>
+      <button type="button" class="copy-email" aria-label="Copy keshtoim@gmail.com">
+        <span>keshtoim@gmail.com</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="8" y="8" width="13" height="13" rx="3" />
+          <path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2" />
+        </svg>
+      </button>
+      <div class="copy-status" role="status" data-success="Email copied" data-error="Copy the selected address manually"></div>
+      <p>You can find me on GitHub as @keshtoim. For questions about a project, open an issue in its repository.</p>
+      <a class="pill hot" target="_blank" rel="noopener" href="https://github.com/keshtoim">
+        GitHub profile ↗
+      </a>
+    </dialog>
+  </body>
+</html>

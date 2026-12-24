@@ -8,6 +8,8 @@
     />
     <link rel="icon" type="image/svg+xml" sizes="any" href="assets/images/key-k.svg" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="alternate" hreflang="ru" href="./" />
+    <link rel="alternate" hreflang="en" href="en/" />
     <title>keshtoim — разработчик и вайбкодер</title>
     <link rel="stylesheet" href="styles/site.css" />
     <script src="scripts/site.js" defer></script>
@@ -36,6 +38,10 @@
         <a href="https://github.com/keshtoim" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
       <div class="tools">
+        <div class="language" role="group" aria-label="Язык сайта">
+          <span lang="ru" aria-current="page">RU</span>
+          <a lang="en" hreflang="en" href="en/index.html" aria-label="Switch to English">EN</a>
+        </div>
         <button class="circle" id="theme" aria-label="Тёмная тема" aria-pressed="false">
           <svg
             width="21"
@@ -48,7 +54,7 @@
             <path d="M21 14A9.2 9.2 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z" />
           </svg>
         </button>
-        <a href="#contact" aria-haspopup="dialog" class="pill">
+        <a href="#contact" aria-label="Связаться" aria-haspopup="dialog" class="pill">
           Связаться
           <span>↗</span>
         </a>
@@ -58,7 +64,7 @@
       <div class="scene">
         <div class="intro">
           <div class="hello">
-            Шалом, я
+            Привет, я
             <b aria-hidden="true">ᕙ( ᐛ )ᕗ</b>
           </div>
           <h1>
@@ -221,6 +227,14 @@
       <form method="dialog"><button class="circle" aria-label="Закрыть">×</button></form>
       <div class="badge rose" aria-hidden="true">@</div>
       <h3 id="contact-title">На связи</h3>
+      <button type="button" class="copy-email" aria-label="Скопировать keshtoim@gmail.com">
+        <span>keshtoim@gmail.com</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="8" y="8" width="13" height="13" rx="3" />
+          <path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2" />
+        </svg>
+      </button>
+      <div class="copy-status" role="status" data-success="Почта скопирована" data-error="Скопируйте выделенный адрес вручную"></div>
       <p>
         Мой профиль на GitHub: @keshtoim. Если есть вопрос по проекту, его можно оставить в Issues
         соответствующего репозитория.
