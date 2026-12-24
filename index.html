@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="description"
+      content="Кешт — разработчик и вайбкодер. Сайты, приложения для Android и Windows, Telegram-боты и браузерные расширения."
+    />
+    <link rel="icon" href="assets/images/avatar.jpg" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>keshtoim — разработчик и вайбкодер</title>
+    <link rel="stylesheet" href="styles/site.css" />
+    <script src="scripts/site.js" defer></script>
+    <noscript>
+      <style>
+        #theme,
+        .heap,
+        .row .circle,
+        dialog form {
+          display: none;
+        }
+        dialog:not([open]) {
+          display: block;
+          position: static;
+          margin: 2rem auto;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body id="top">
+    <header class="wrap">
+      <a href="#top" class="logo">keshtoim</a>
+      <nav>
+        <a href="#work">Что делаю</a>
+        <a href="#about">Обо мне</a>
+        <a href="https://github.com/keshtoim" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+      <div class="tools">
+        <button class="circle" id="theme" aria-label="Тёмная тема" aria-pressed="false">
+          <svg
+            width="21"
+            height="21"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path d="M21 14A9.2 9.2 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z" />
+          </svg>
+        </button>
+        <a href="#contact" aria-haspopup="dialog" class="pill">
+          Связаться
+          <span>↗</span>
+        </a>
+      </div>
+    </header>
+    <main>
+      <div class="scene">
+        <div class="intro">
+          <div class="hello">
+            Шалом, я
+            <b aria-hidden="true">ᕙ( ᐛ )ᕗ</b>
+          </div>
+          <h1>
+            keshtoim<span>.</span>
+          </h1>
+          <p>
+            Программирую и вайбкожу.
+            <br />
+            Делаю сайты, приложения и Telegram-ботов.
+          </p>
+          <div class="actions">
+            <a href="#work" class="pill hot">
+              Что делаю
+              <span>↓</span>
+            </a>
+            <a href="#about" class="pill light">Обо мне</a>
+          </div>
+        </div>
+        <div role="group" class="heap" aria-label="Клавиши быстрого доступа"></div>
+      </div>
+      <section id="work" class="wrap">
+        <div class="title">
+          <h2>Что я делаю</h2>
+          <a
+            class="text"
+            href="https://github.com/keshtoim?tab=repositories"
+            target="_blank"
+            rel="noopener"
+          >
+            Код на GitHub ↗
+          </a>
+        </div>
+        <!-- Ссылки и клавиши открывают одни и те же описания. -->
+        <div>
+          <a class="row" href="#web" aria-haspopup="dialog">
+            <i aria-hidden="true" class="rose">/</i>
+            <strong>Сайты</strong>
+            <span>Лендинги и портфолио</span>
+            <span aria-hidden="true" class="circle">↗</span>
+          </a>
+          <a class="row" href="#apps" aria-haspopup="dialog">
+            <i aria-hidden="true" class="lilac">A</i>
+            <strong>Приложения</strong>
+            <span>Android и Windows</span>
+            <span aria-hidden="true" class="circle">↗</span>
+          </a>
+          <a class="row" href="#bots" aria-haspopup="dialog">
+            <i aria-hidden="true" class="milk">T</i>
+            <strong>Telegram-боты</strong>
+            <span>Заявки и напоминания</span>
+            <span aria-hidden="true" class="circle">↗</span>
+          </a>
+          <a class="row" href="#extensions" aria-haspopup="dialog">
+            <i aria-hidden="true" class="red">{ }</i>
+            <strong>Расширения</strong>
+            <span>Инструменты для браузера</span>
+            <span aria-hidden="true" class="circle">↗</span>
+          </a>
+        </div>
+      </section>
+      <section id="about" class="wrap">
+        <div>
+          <h2>
+            Обо мне<span>.</span>
+          </h2>
+          <img
+            class="portrait"
+            width="720"
+            height="720"
+            alt="Пиксельный портрет Кешта среди клавиш"
+            src="assets/images/portrait.webp"
+          />
+        </div>
+        <div>
+          <p>
+            Я Кешт. Люблю задачи, которые можно объяснить одной фразой. «Хочу составить расписание
+            для всей школы».
+          </p>
+          <p>
+            С ИИ быстро собираю первую версию. Дальше разбираюсь в деталях: что будет без интернета,
+            где легко ошибиться и какие кнопки вообще можно убрать.
+          </p>
+          <a href="#contact" aria-haspopup="dialog" class="pill hot">Связаться ↗</a>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span class="logo">keshtoim.info</span>
+      <a href="#top">Наверх ↑</a>
+    </footer>
+    <dialog id="web" aria-labelledby="web-title">
+      <form method="dialog"><button class="circle" aria-label="Закрыть">×</button></form>
+      <div class="badge rose" aria-hidden="true">/</div>
+      <h3 id="web-title">Сайты</h3>
+      <p>
+        Помогу разложить идею по экранам, покажу кликабельный макет и соберу сайт, который удобно
+        смотреть с телефона.
+      </p>
+      <a
+        class="pill hot"
+        target="_blank"
+        rel="noopener"
+        href="https://github.com/keshtoim?tab=repositories"
+      >
+        Код на GitHub ↗
+      </a>
+    </dialog>
+    <dialog id="apps" aria-labelledby="apps-title">
+      <form method="dialog"><button class="circle" aria-label="Закрыть">×</button></form>
+      <div class="badge lilac" aria-hidden="true">A</div>
+      <h3 id="apps-title">Приложения</h3>
+      <p>
+        Соберу приложение под конкретную задачу. Если им нужно пользоваться в дороге или в местах
+        без связи, продумаю работу без интернета.
+      </p>
+      <a
+        class="pill hot"
+        target="_blank"
+        rel="noopener"
+        href="https://github.com/keshtoim?tab=repositories"
+      >
+        Код на GitHub ↗
+      </a>
+    </dialog>
+    <dialog id="bots" aria-labelledby="bots-title">
+      <form method="dialog"><button class="circle" aria-label="Закрыть">×</button></form>
+      <div class="badge milk" aria-hidden="true">T</div>
+      <h3 id="bots-title">Telegram-боты</h3>
+      <p>
+        Бот может задать вопросы клиенту, передать ответы вам и напомнить о встрече. Сначала покажу,
+        как будет выглядеть диалог.
+      </p>
+      <a
+        class="pill hot"
+        target="_blank"
+        rel="noopener"
+        href="https://github.com/keshtoim?tab=repositories"
+      >
+        Код на GitHub ↗
+      </a>
+    </dialog>
+    <dialog id="extensions" aria-labelledby="extensions-title">
+      <form method="dialog"><button class="circle" aria-label="Закрыть">×</button></form>
+      <div class="badge red" aria-hidden="true">{ }</div>
+      <h3 id="extensions-title">Расширения</h3>
+      <p>
+        Добавлю в браузер нужную функцию: например, кнопку для повторяющегося действия или
+        блокировку отвлекающих сайтов.
+      </p>
+      <a
+        class="pill hot"
+        target="_blank"
+        rel="noopener"
+        href="https://github.com/keshtoim?tab=repositories"
+      >
+        Код на GitHub ↗
+      </a>
+    </dialog>
+    <dialog id="contact" aria-labelledby="contact-title">
+      <form method="dialog"><button class="circle" aria-label="Закрыть">×</button></form>
+      <div class="badge rose" aria-hidden="true">@</div>
+      <h3 id="contact-title">На связи</h3>
+      <p>
+        Мой профиль на GitHub: @keshtoim. Если есть вопрос по проекту, его можно оставить в Issues
+        соответствующего репозитория.
+      </p>
+      <a class="pill hot" target="_blank" rel="noopener" href="https://github.com/keshtoim">
+        Профиль GitHub ↗
+      </a>
+    </dialog>
+  </body>
+</html>

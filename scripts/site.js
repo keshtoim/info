@@ -1,0 +1,99 @@
+const theme = document.querySelector("#theme");
+const moon = theme.querySelector("svg");
+const storageKey = "keshtoim.info:theme";
+
+function setTheme(dark) {
+  document.documentElement.classList.toggle("night", dark);
+  theme.setAttribute("aria-pressed", String(dark));
+  theme.replaceChildren(dark ? "☀" : moon);
+}
+
+try {
+  setTheme(localStorage.getItem(storageKey) === "dark");
+} catch {
+  // Если браузер запретил хранилище, переключатель работает до перезагрузки.
+}
+theme.addEventListener("click", () => {
+  const dark = !document.documentElement.classList.contains("night");
+  setTheme(dark);
+  try {
+    localStorage.setItem(storageKey, dark ? "dark" : "light");
+  } catch {
+    // Смена темы не требует доступа к диску.
+  }
+});
+
+// Без скриптов ссылки ведут к тем же описаниям внизу страницы.
+for (const link of document.querySelectorAll('a[aria-haspopup="dialog"]')) {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    document.querySelector(link.hash).showModal();
+  });
+}
+for (const dialog of document.querySelectorAll("dialog")) {
+  dialog.addEventListener("click", (event) => {
+    if (event.target !== dialog) return;
+    const { left, top, right, bottom } = dialog.getBoundingClientRect();
+    const { clientX: x, clientY: y } = event;
+    if (x < left || x > right || y < top || y > bottom) dialog.close();
+  });
+}
+
+const pile = document.querySelector(".heap");
+const compact = matchMedia("(max-width: 620px)");
+const colors = ["rose", "milk", "red", "lilac", "plum"];
+const layout = [
+  ["{ }", "T", "*", "A", "↵", "/", "{ }", "@", "/"],
+  ["/", "@", "{ }", "T", "A", "@", "/", "T", "{ }"],
+  ["@", "A", "T", "/", "{ }", "A", "@", "T", "/"],
+  ["{ }", "/", "A", "@", "T", "{ }", "/", "A", "@"],
+];
+const targets = {
+  "/": "web",
+  A: "apps",
+  T: "bots",
+  "{ }": "extensions",
+  "@": "contact",
+  "*": "apps",
+  "↵": "contact",
+};
+
+function makeKey(row, col, columns) {
+  const symbol = layout[row % layout.length][col];
+  const dialog = document.getElementById(targets[symbol]);
+  const key = document.createElement("button");
+  key.className = "key " + colors[(col * 3 + row * 2 + Math.floor(col / 3)) % colors.length];
+  key.title =
+    symbol === "@" || symbol === "↵" ? "Связаться" : dialog.querySelector("h3").textContent;
+  key.setAttribute("aria-label", key.title);
+  key.setAttribute("aria-haspopup", "dialog");
+  // Не заставляем обходить десятки дублей перед основными ссылками.
+  key.tabIndex = -1;
+  key.innerHTML = '<span class="cap"><span class="face"></span></span>';
+  const face = key.querySelector(".face");
+  face.textContent = symbol;
+  face.classList.toggle("small", symbol.length > 1);
+  key.addEventListener("click", () => dialog.showModal());
+
+  // Приподнимаем края россыпи, чтобы центр оставался свободным для кнопок.
+  const x = (100 * col) / (columns - 1) + (row % 2 ? 4 : -1);
+  const edge = Math.abs(x - 50) / 50;
+  const y = compact.matches ? 22 - 9 * edge ** 2 + row * 29 : 53 - 35 * edge ** 2 + row * 30;
+  key.style.left = `${x}%`;
+  key.style.top = `${y + Math.sin(col * 17 + row * 9) * 4}%`;
+  key.style.setProperty("--delay", `${-((col * 1.1 + row * 0.7) % 5)}s`);
+  key.style.setProperty("--a", `${Math.round(Math.sin(col * 7.98 + row * 44.7 + 1) * 32)}deg`);
+  key.style.setProperty("--s", 1.04 + Math.cos(col * 8 + row) * 0.09);
+  return key;
+}
+
+function drawKeys() {
+  const columns = compact.matches ? 5 : layout[0].length;
+  const keys = document.createDocumentFragment();
+  for (let row = 0; row < 5; row++) {
+    for (let col = 0; col < columns; col++) keys.append(makeKey(row, col, columns));
+  }
+  pile.replaceChildren(keys);
+}
+drawKeys();
+compact.addEventListener("change", drawKeys);
