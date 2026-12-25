@@ -1,11 +1,14 @@
 const theme = document.querySelector("#theme");
 const moon = theme.querySelector("svg");
+const sun = moon.cloneNode(false);
+sun.innerHTML = `<circle cx="12" cy="12" r="4"/>
+  <path stroke-linecap="round" d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>`;
 const storageKey = "keshtoim.info:theme";
 
 function setTheme(dark) {
   document.documentElement.classList.toggle("night", dark);
   theme.setAttribute("aria-pressed", String(dark));
-  theme.replaceChildren(dark ? "☀" : moon);
+  theme.replaceChildren(dark ? sun : moon);
 }
 
 try {
@@ -121,7 +124,13 @@ function makeKey(row, col, columns) {
   key.tabIndex = -1;
   key.innerHTML = '<span class="cap"><span class="face"></span></span>';
   const face = key.querySelector(".face");
-  face.textContent = symbol;
+  if (symbol === "↵") {
+    face.innerHTML = `<svg width="0.8em" height="0.8em" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M21 5v9H4m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3"/>
+    </svg>`;
+  } else {
+    face.textContent = symbol;
+  }
   face.classList.toggle("small", symbol.length > 1);
   key.addEventListener("click", () => dialog.showModal());
 

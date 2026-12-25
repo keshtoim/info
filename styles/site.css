@@ -1,4 +1,23 @@
 @font-face {
+  font-family: Manrope;
+  src: url(../assets/fonts/Manrope.ttf);
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url(../assets/fonts/JetBrainsMono.ttf);
+  font-weight: 100 800;
+  font-display: swap;
+}
+/* Только три символа из приветствия. */
+@font-face {
+  font-family: "Noto Sans Canadian Aboriginal";
+  src: url(../assets/fonts/NotoSansCanadianAboriginal.ttf);
+  unicode-range: U+141B, U+1557, U+1559;
+  font-display: swap;
+}
+@font-face {
   font-family: Unbounded;
   src: url(../assets/fonts/unbounded-bold.ttf);
   font-display: swap;
@@ -26,7 +45,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font:
-    17px/1.5 Arial,
+    17px/1.5 Manrope, "JetBrains Mono",
     sans-serif;
 }
 button,
@@ -83,7 +102,7 @@ header {
 h1,
 h2,
 h3 {
-  font-family: Unbounded, Arial, sans-serif;
+  font-family: Unbounded, Manrope, sans-serif;
   font-weight: 400;
   letter-spacing: -0.055em;
   margin: 0;
@@ -196,12 +215,12 @@ footer a:hover,
   pointer-events: auto;
 }
 .hello {
-  font: 600 clamp(17px, 1.55vw, 24px) Arial;
+  font: 600 clamp(17px, 1.55vw, 24px) Manrope, sans-serif;
   letter-spacing: -0.035em;
 }
 .hello b {
   color: var(--pink);
-  font: normal 1.15em monospace;
+  font: normal 1.15em "Noto Sans Canadian Aboriginal", Manrope, sans-serif;
   margin-left: 6px;
 }
 h1 {
@@ -346,7 +365,7 @@ h1 span::selection {
     0 0 8px #fff4;
   color: var(--t);
   font:
-    700 calc(var(--u) * 0.35)/1 Consolas,
+    700 calc(var(--u) * 0.35)/1 "JetBrains Mono",
     monospace;
   letter-spacing: -0.08em;
   text-shadow:
@@ -433,7 +452,7 @@ h2 {
   height: 54px;
   display: grid;
   place-items: center;
-  font: 600 22px monospace;
+  font: 600 22px "JetBrains Mono", monospace;
   border-radius: 14px;
   box-shadow: 0 5px var(--d);
   transition: transform 0.2s;
@@ -712,9 +731,7 @@ html:has(dialog[open]) {
     animation: float 6s ease-in-out infinite;
   }
 }
-.hello b {
-  font-family: "Segoe UI Symbol", sans-serif;
-}
+
 @media (prefers-reduced-motion: no-preference) {
   .key {
     transition:
