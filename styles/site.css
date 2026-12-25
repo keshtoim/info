@@ -210,9 +210,36 @@ h1 {
   letter-spacing: -0.04em;
   padding-right: 0.07em;
 }
-h1 span,
+h1 span {
+  display: inline-block;
+  pointer-events: auto;
+  cursor: text;
+}
+h1 span:last-child,
 #about h2 span {
   color: var(--pink);
+}
+h1 span::selection {
+  background: #ffabc9;
+  color: #311727;
+}
+@media (prefers-reduced-motion: no-preference) {
+  h1 span.selected {
+    animation: letter-press 320ms ease-out;
+  }
+  @keyframes letter-press {
+    40% { transform: translateY(0.045em) scale(0.92); }
+    75% { transform: translateY(-0.02em); }
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  h1 span {
+    transition: transform 180ms ease-out, color 180ms ease-out;
+  }
+  h1 span:hover:not(.selected) {
+    transform: translateY(-0.065em) rotate(-3deg);
+    color: var(--pink);
+  }
 }
 .intro p {
   font-size: clamp(18px, 1.65vw, 25px);
@@ -247,7 +274,19 @@ h1 span,
 .scene {
   overflow: hidden;
   position: relative;
-} /* Отрицательный отступ заводит крайние клавиши за блок приветствия. */
+  background:
+    radial-gradient(ellipse 76% 53% at 14% 53%, #ff689c26, transparent),
+    radial-gradient(ellipse 72% 55% at 89% 55%, #ac8def2b, transparent);
+}
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(76px, 12vw, 154px);
+  background: linear-gradient(transparent, var(--paper) 98%);
+  pointer-events: none;
+}
+/* Отрицательный отступ заводит крайние клавиши за блок приветствия. */
 .heap {
   position: relative;
   height: clamp(350px, 34vw, 660px);

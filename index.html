@@ -2,6 +2,26 @@
 <html lang="ru">
   <head>
     <meta charset="utf-8" />
+    <script>
+      // Определяем язык до отрисовки. Прямой адрес /en/ всегда открывает английскую версию.
+      (() => {
+        if (new URLSearchParams(location.search).get("lang") === "ru") return;
+        const locale = navigator.languages?.[0] || navigator.language || "ru";
+        let language = /^ru(-|$)/i.test(locale) ? "ru" : "en";
+        try {
+          const saved = localStorage.getItem("keshtoim.info:language");
+          if (saved === "ru" || saved === "en") language = saved;
+        } catch {
+          // Без хранилища используем настройки браузера.
+        }
+        if (language === "en") {
+          const target = new URL(location.protocol === "file:" ? "en/index.html" : "en/", location.href);
+          target.search = location.search;
+          target.hash = location.hash;
+          location.replace(target);
+        }
+      })();
+    </script>
     <meta
       name="description"
       content="Кешт — разработчик и вайбкодер. Сайты, приложения для Android и Windows, Telegram-боты и браузерные расширения."

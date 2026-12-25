@@ -59,11 +59,35 @@ document.querySelector("#contact").addEventListener("close", () => {
   feedback.textContent = "";
 });
 
+const languageLink = document.querySelector(".language a");
 // На Pages используем короткие адреса, а локально открываем HTML-файлы напрямую.
 if (location.protocol !== "file:") {
-  const languageLink = document.querySelector(".language a");
   languageLink.href = new URL(".", languageLink.href);
 }
+languageLink.addEventListener("click", () => {
+  try {
+    localStorage.setItem("keshtoim.info:language", languageLink.hreflang);
+  } catch {
+    // Не перенаправляем обратно на EN, если выбор RU нельзя сохранить.
+    if (languageLink.hreflang === "ru") languageLink.search = "?lang=ru";
+  }
+});
+
+// Оставляем настоящие символы заголовка доступными для выделения и копирования.
+const heading = document.querySelector(".intro h1");
+const letters = Array.from(heading.textContent.trim(), (char) => {
+  const letter = document.createElement("span");
+  letter.textContent = char;
+  return letter;
+});
+heading.replaceChildren(...letters);
+document.addEventListener("selectionchange", () => {
+  const selection = window.getSelection();
+  const range = selection?.rangeCount && !selection.isCollapsed ? selection.getRangeAt(0) : null;
+  for (const letter of letters) {
+    letter.classList.toggle("selected", !!range && range.intersectsNode(letter.firstChild));
+  }
+});
 
 const contactLabel = document.querySelector('header a[href="#contact"]').getAttribute("aria-label");
 const pile = document.querySelector(".heap");
